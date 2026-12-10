@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reel Safe-Zone Studio | Ajith.Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#07070e] text-slate-100 antialiased">
+  <header class="border-b border-white/10 bg-black/40 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-violet-400">Ajith.Studio Lab</p>
+        <h1 class="text-lg font-bold">Reels &amp; Shorts Safe-Zone Checker</h1>
+      </div>
+      <a href="https://ajithdv.github.io/portfolio/" class="rounded-full border border-white/15 px-4 py-1.5 font-mono text-xs text-slate-300 transition hover:border-violet-400 hover:text-white">Portfolio &rarr;</a>
+    </div>
+  </header>
+
+  <main class="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-12">
+    <!-- Controls -->
+    <section class="space-y-6 rounded-3xl border border-white/10 bg-white/[0.03] p-6 lg:col-span-5">
+      <div>
+        <label class="block font-mono text-xs uppercase tracking-wider text-slate-400">1. Upload 9:16 Image or Video</label>
+        <input id="media-input" type="file" accept="image/*,video/*" class="mt-2 block w-full cursor-pointer rounded-xl border border-white/15 bg-black/40 px-3 py-2.5 text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-violet-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white" />
+      </div>
+
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-slate-400">2. Target Platform Overlay</p>
+        <div class="mt-2 grid grid-cols-3 gap-2">
+          <button type="button" data-platform="ig" class="plat-btn rounded-xl bg-violet-600 px-3 py-2 text-xs font-semibold text-white">IG Reels</button>
+          <button type="button" data-platform="yt" class="plat-btn rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/20">YT Shorts</button>
+          <button type="button" data-platform="tt" class="plat-btn rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/20">TikTok</button>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <label for="guide-toggle" class="font-mono text-xs uppercase tracking-wider text-slate-300">Show Red Danger Margins</label>
+          <input id="guide-toggle" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="ui-toggle" class="font-mono text-xs uppercase tracking-wider text-slate-300">Show Platform UI</label>
+          <input id="ui-toggle" type="checkbox" checked class="h-4 w-4 accent-violet-500" />
+        </div>
+        <div>
+          <div class="flex justify-between font-mono text-xs text-slate-400">
+            <span>Overlay Opacity</span>
+            <span id="opacity-val">85%</span>
+          </div>
+          <input id="opacity-range" type="range" min="15" max="100" value="85" class="mt-1.5 w-full accent-violet-500" />
+        </div>
+        <div>
+          <label for="caption-input" class="block font-mono text-xs uppercase tracking-wider text-slate-400">Test Caption Line</label>
+          <input id="caption-input" type="text" value="Behind the scenes color grade &amp; edit breakdown #reels" class="mt-2 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-violet-500" />
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-rose-500/20 bg-rose-500/10 p-4 text-xs leading-relaxed text-rose-200">
+        <strong class="block font-mono uppercase text-rose-400">Safe-Zone Tip</strong>
+        Keep titles and faces inside the center box: avoid the top 14%, bottom 28%, and right 18% where platform buttons and captions sit.
+      </div>
+    </section>
+
+    <!-- Phone Preview -->
+    <section class="flex items-center justify-center lg:col-span-7">
+      <div class="relative aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-[2.2rem] border-4 border-slate-800 bg-slate-950 shadow-2xl">
+        <!-- Sample / Uploaded Visual -->
+        <div id="sample-bg" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-violet-900/80 via-slate-950 to-rose-900/70 p-6 text-center">
+          <span class="rounded-full border border-white/20 bg-black/40 px-3 py-1 font-mono text-[10px] uppercase tracking-widest">9:16 Sample Frame</span>
+          <h2 class="mt-4 text-3xl font-extrabold uppercase leading-tight tracking-tight">Drop Your<br><span class="text-violet-400">Reel Cover</span><br>Or Video</h2>
+          <p class="mt-2 text-xs text-slate-300">Check if captions &amp; icons hide your text</p>
+        </div>
+        <img id="preview-img" alt="Uploaded vertical preview" class="hidden h-full w-full object-cover" />
+        <video id="preview-vid" controls loop muted playsinline class="hidden h-full w-full object-cover"></video>
+
+        <!-- Red Danger Zone Guides -->
+        <div id="danger-guides" class="pointer-events-none absolute inset-0">
+          <div class="absolute inset-x-0 top-0 h-[14%] border-b border-dashed border-rose-400/80 bg-rose-500/15"></div>
+          <div class="absolute inset-x-0 bottom-0 h-[28%] border-t border-dashed border-rose-400/80 bg-rose-500/15"></div>
+          <div class="absolute right-0 top-[14%] bottom-[28%] w-[18%] border-l border-dashed border-rose-400/80 bg-rose-500/15"></div>
+          <span class="absolute top-3 left-1/2 -translate-x-1/2 rounded bg-black/70 px-2 py-0.5 font-mono text-[9px] text-rose-300">UNSAFE TOP (14%)</span>
+          <span class="absolute bottom-[29%] left-3 rounded bg-black/70 px-2 py-0.5 font-mono text-[9px] text-emerald-300">SAFE ZONE</span>
+        </div>
+
+        <!-- Platform UI Overlay -->
+        <div id="platform-ui" class="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 transition-opacity" style="opacity: 0.85;">
+          <div class="flex items-center justify-between pt-2 text-xs font-semibold">
+            <span id="ui-header-label" class="drop-shadow">Reels</span>
+            <span class="rounded-full bg-black/40 px-2 py-0.5 text-[10px]">Camera</span>
+          </div>
+
+          <div class="flex items-end justify-between gap-3 pb-3">
+            <div class="max-w-[78%] space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="h-7 w-7 rounded-full bg-violet-500"></span>
+                <span class="text-xs font-bold drop-shadow">@ajith_dv</span>
+                <span class="rounded border border-white/60 px-1.5 py-0.5 text-[10px]">Follow</span>
+              </div>
+              <p id="ui-caption" class="line-clamp-2 text-xs text-white/95 drop-shadow">Behind the scenes color grade &amp; edit breakdown #reels</p>
+              <p class="font-mono text-[10px] text-white/80">♫ Original Audio · Ajith.Studio</p>
+            </div>
+            <div class="flex flex-col items-center gap-4 text-[10px] font-semibold">
+              <div class="flex flex-col items-center"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-black/40">♥</span><span>12.4K</span></div>
+              <div class="flex flex-col items-center"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-black/40">💬</span><span>340</span></div>
+              <div class="flex flex-col items-center"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-black/40">↗</span><span>Share</span></div>
+              <div class="h-7 w-7 rounded-md border border-white/60 bg-slate-800"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const mediaInput = document.getElementById('media-input');
+    const previewImg = document.getElementById('preview-img');
+    const previewVid = document.getElementById('preview-vid');
+    const sampleBg = document.getElementById('sample-bg');
+    const guideToggle = document.getElementById('guide-toggle');
+    const uiToggle = document.getElementById('ui-toggle');
+    const dangerGuides = document.getElementById('danger-guides');
+    const platformUi = document.getElementById('platform-ui');
+    const opacityRange = document.getElementById('opacity-range');
+    const opacityVal = document.getElementById('opacity-val');
+    const captionInput = document.getElementById('caption-input');
+    const uiCaption = document.getElementById('ui-caption');
+    const uiHeaderLabel = document.getElementById('ui-header-label');
+    const platBtns = document.querySelectorAll('.plat-btn');
+
+    const PLATFORMS = {
+      ig: 'Reels',
+      yt: 'Shorts',
+      tt: 'For You · Following',
+    };
+
+    mediaInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      sampleBg.classList.add('hidden');
+      if (file.type.startsWith('video/')) {
+        previewImg.classList.add('hidden');
+        previewVid.src = url;
+        previewVid.classList.remove('hidden');
+        previewVid.play().catch(() => {});
+      } else {
+        previewVid.pause();
+        previewVid.classList.add('hidden');
+        previewImg.src = url;
+        previewImg.classList.remove('hidden');
+      }
+    });
+
+    platBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        platBtns.forEach((b) => {
+          b.className = 'plat-btn rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/20';
+        });
+        btn.className = 'plat-btn rounded-xl bg-violet-600 px-3 py-2 text-xs font-semibold text-white';
+        uiHeaderLabel.textContent = PLATFORMS[btn.dataset.platform] || 'Reels';
+      });
+    });
+
+    guideToggle.addEventListener('change', () => dangerGuides.classList.toggle('hidden', !guideToggle.checked));
+    uiToggle.addEventListener('change', () => platformUi.classList.toggle('hidden', !uiToggle.checked));
+    opacityRange.addEventListener('input', () => {
+      opacityVal.textContent = `${opacityRange.value}%`;
+      platformUi.style.opacity = String(Number(opacityRange.value) / 100);
+    });
+    captionInput.addEventListener('input', () => {
+      uiCaption.textContent = captionInput.value;
+    });
+  </script>
+</body>
+</html>
